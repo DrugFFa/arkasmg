@@ -1,0 +1,151 @@
+"use client";
+
+import { useState, useRef, useEffect, type FormEvent } from "react";
+import { chatbotFAQ } from "@/ai/flows/chatbot-faq";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { ScrollArea } from "@/components/ui/scroll-area";
+import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
+import { Bot, Loader2, MessageSquare, Send, User } from "lucide-react";
+import { Avatar, AvatarFallback } from "./ui/avatar";
+import { cn } from "@/lib/utils";
+
+interface Message {
+  role: "user" | "assistant";
+  content: string;
+}
+
+export default function Chatbot() {
+  const [messages, setMessages] = useState<Message[]>([]);
+  const [input, setInput] = useState("");
+  const [isLoading, setIsLoading] = useState(false);
+  const [isOpen, setIsOpen] = useState(false);
+  const scrollAreaRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (scrollAreaRef.current) {
+        const viewport = scrollAreaRef.current.querySelector('div[data-radix-scroll-area-viewport]');
+        if (viewport) {
+            viewport.scrollTop = viewport.scrollHeight;
+        }
+    }
+  }, [messages]);
+
+  const handleSubmit = async (e: FormEvent) => {
+    e.preventDefault();
+    if (!input.trim() || isLoading) return;
+
+    const userMessage: Message = { role: "user", content: input };
+    setMessages((prev) => [...prev, userMessage]);
+    const currentInput = input;
+    setInput("");
+    setIsLoading(true);
+
+    try {
+      const { answer } = await chatbotFAQ({ query: currentInput });
+      const assistantMessage: Message = { role: "assistant", content: answer };
+      setMessages((prev) => [...prev, assistantMessage]);
+    } catch (error) {
+      const errorMessage: Message = {
+        role: "assistant",
+        content: "Maaf, terjadi kesalahan. Silakan coba lagi.",
+      };
+      setMessages((prev) => [...prev, errorMessage]);
+      console.error("Chatbot error:", error);
+    } finally {
+      setIsLoading(false);
+    }
+  };
+  
+  return (
+    <Sheet open={isOpen} onOpenChange={setIsOpen}>
+      <SheetTrigger asChild>
+        <Button className="fixed bottom-4 right-4 h-16 w-16 rounded-full shadow-lg bg-primary hover:bg-primary/90" size="icon">
+          <MessageSquare className="h-8 w-8 text-primary-foreground" />
+          <span className="sr-only">Open Chatbot</span>
+        </Button>
+      </SheetTrigger>
+      <SheetContent className="w-full max-w-lg flex flex-col p-0">
+        <SheetHeader className="p-4 border-b">
+          <SheetTitle className="flex items-center gap-2 font-headline">
+            <Bot />
+            Bantuan ArkaBot
+          </SheetTitle>
+        </SheetHeader>
+        <div className="flex-1 overflow-hidden">
+            <ScrollArea className="h-full" ref={scrollAreaRef}>
+                <div className="p-4 space-y-4">
+                    <div className="flex items-start gap-3">
+                        <Avatar className="w-8 h-8 border">
+                            <AvatarFallback className="bg-muted"><Bot size={20} /></AvatarFallback>
+                        </Avatar>
+                        <div className="bg-muted rounded-lg p-3 max-w-[80%]">
+                            <p className="text-sm">Halo! Ada yang bisa saya bantu seputar Bimbel Arka?</p>
+                        </div>
+                    </div>
+                    {messages.map((message, index) => (
+                    <div
+                        key={index}
+                        className={cn(
+                        "flex items-start gap-3",
+                        message.role === "user" && "justify-end"
+                        )}
+                    >
+                        {message.role === "assistant" && (
+                        <Avatar className="w-8 h-8 border">
+                            <AvatarFallback className="bg-muted"><Bot size={20} /></AvatarFallback>
+                        </Avatar>
+                        )}
+                        <div
+                        className={cn(
+                            "rounded-lg p-3 max-w-[80%] text-sm",
+                            message.role === "user"
+                            ? "bg-primary text-primary-foreground"
+                            : "bg-muted"
+                        )}
+                        >
+                        <p>{message.content}</p>
+                        </div>
+                        {message.role === "user" && (
+                        <Avatar className="w-8 h-8 border">
+                             <AvatarFallback className="bg-primary text-primary-foreground"><User size={20} /></AvatarFallback>
+                        </Avatar>
+                        )}
+                    </div>
+                    ))}
+                    {isLoading && (
+                    <div className="flex items-start gap-3">
+                         <Avatar className="w-8 h-8 border">
+                            <AvatarFallback className="bg-muted"><Bot size={20} /></AvatarFallback>
+                        </Avatar>
+                        <div className="bg-muted rounded-lg p-3 max-w-[80%] flex items-center">
+                            <Loader2 className="h-5 w-5 animate-spin" />
+                        </div>
+                    </div>
+                    )}
+                </div>
+            </ScrollArea>
+        </div>
+        <div className="p-4 border-t bg-background">
+          <form onSubmit={handleSubmit} className="flex gap-2">
+            <Input
+              value={input}
+              onChange={(e) => setInput(e.target.value)}
+              placeholder="Tanyakan sesuatu..."
+              autoComplete="off"
+              disabled={isLoading}
+            />
+            <Button type="submit" size="icon" disabled={isLoading || !input.trim()}>
+              {isLoading ? (
+                <Loader2 className="h-4 w-4 animate-spin" />
+              ) : (
+                <Send className="h-4 w-4" />
+              )}
+              <span className="sr-only">Send</span>
+            </Button>
+          </form>
+        </div>
+      </SheetContent>
+    </Sheet>
+  );
+}
