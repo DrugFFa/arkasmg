@@ -55,9 +55,9 @@ const prompt = ai.definePrompt({
         - answer: "Baik, untuk Sekolah Kedinasan kami menyediakan bimbingan per pertemuan yang bisa diikuti secara online maupun offline. Berikut detail biayanya."
         - imageUrls: ["/pertemuanon.jpeg", "/pertemuanoff.jpg"]
 
-  4.  **RULE 4: Program Akpol / Bintara / Tamtama / Akmil + Offline**: If the user's query contains one of these programs AND specifies the **offline** method (or asks about offline costs), you MUST respond with the offline pricelist.
+  4.  **RULE 4: Program Akpol / Bintara / Tamtama / Akmil + Offline**: If the user's query contains one of these programs AND specifies the **offline** method (or asks about offline costs), you MUST respond with the offline pricelist and additional info.
       - Respond with:
-        - answer: "Tentu, ini adalah pricelist untuk program bimbingan offline kami untuk Akpol, Bintara, dan Tamtama. Silakan lihat gambar untuk detailnya."
+        - answer: "Tentu, ini adalah pricelist untuk program bimbingan offline kami. Berikut beberapa info tambahan:\n- U/ Paket Per Pertemuan & Intensive (Hijau), kakaknya bisa langsung mulai tanpa menunggu kuota peserta lebih dulu.\n- Bedanya paket per pertemuan dengan intensive & reguler tu ada di fasilitas yg didapat. Paket per pertemuan tidak dapat Modul dan Kelas Jasmani, sedangkan yang Reg & Intensive dapat.\n- U/ simulasi CAT semua paket dapat, dengan minimal pengambilan 5 pertemuan.\nUntuk info lebih lanjut bisa hubungi nomor bimbel yang tertera."
         - imageUrls: ["/intensiveoff.jpg", "/reguleroff.jpg", "/pertemuanoff.jpg"]
 
   5.  **RULE 5: Program Akpol / Bintara / Tamtama / Akmil + Online**: If the user's query contains one of these programs AND specifies the **online** method (or asks about online costs), you MUST respond with the online pricelist.
