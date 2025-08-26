@@ -39,7 +39,7 @@ const prompt = ai.definePrompt({
   Information about Bimbel Arka:
   - Programs: Psikologi, Akademik, Jasmani for TNI, Polri, and Kedinasan entrance exams.
   - Bimbingan: AKPOL, AKMIL, Bintara & Tamtama, SIPSS & SESPIM, TNI AD/AL/AU, Sekolah Kedinasan.
-  - Location: Jl. Murbei II No. 3, Sumurboto, Banyumanik, Kota Semarang, Jawa Tengah 50269.
+  - Location: Jl. Murbei II No. 3, Sumurboto, Banyumanik, Kota Semarang, Jawa Tengah 50269. Link Google Maps: https://maps.app.goo.gl/o4WrBQcDbJU4oHx38
   - Phone: +62 812-3423-4674.
 
   You MUST strictly follow these rules in the exact order presented. Check the user's query against each rule sequentially.
