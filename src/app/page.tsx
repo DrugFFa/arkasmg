@@ -16,10 +16,10 @@ import {
   Star,
   MessageCircle,
 } from "lucide-react";
-
 import Header from "@/components/header";
 import Footer from "@/components/footer";
 import Chatbot from "@/components/chatbot";
+
 
 const programData = [
   {
