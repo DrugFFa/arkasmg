@@ -20,6 +20,7 @@ import {
   UserCheck,
   UserPlus,
   Briefcase,
+  Shield,
 } from "lucide-react";
 import Header from "@/components/header";
 import Footer from "@/components/footer";
@@ -49,6 +50,11 @@ const bimbinganData = [
         icon: <ShieldCheck className="h-10 w-10 text-primary" />,
         title: "AKPOL",
         description: "Bimbingan intensif untuk seleksi Akademi Kepolisian.",
+    },
+    {
+        icon: <Shield className="h-10 w-10 text-primary" />,
+        title: "AKMIL",
+        description: "Bimbingan intensif untuk seleksi Akademi Militer.",
     },
     {
         icon: <UserCheck className="h-10 w-10 text-primary" />,
@@ -344,5 +350,3 @@ export default function Home() {
     </div>
   );
 }
-
-    
