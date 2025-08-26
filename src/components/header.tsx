@@ -2,9 +2,10 @@
 
 import { useState } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
-import { Menu, Mountain } from "lucide-react";
+import { Menu } from "lucide-react";
 
 export default function Header() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -23,6 +24,11 @@ export default function Header() {
   return (
     <header className="fixed top-0 left-0 right-0 z-50 bg-background/80 backdrop-blur-sm shadow-sm">
       <div className="container mx-auto flex h-16 items-center justify-between px-4 md:px-6">
+        <Link href="#home" className="flex items-center gap-2 font-bold text-lg text-primary">
+          <Image src="/logo.png" alt="Bimbel Arka Logo" width={40} height={40} />
+          <span className="font-headline hidden sm:inline">Arka EduConnect</span>
+        </Link>
+        
         {/* Desktop Nav */}
         <nav className="hidden md:flex items-center gap-6 text-sm font-medium">
           {navLinks.map((link) => (
@@ -32,7 +38,7 @@ export default function Header() {
           ))}
         </nav>
         
-        {/* Mobile Nav Trigger (left side) */}
+        {/* Mobile Nav Trigger */}
         <div className="md:hidden">
           <Sheet open={isMenuOpen} onOpenChange={setIsMenuOpen}>
             <SheetTrigger asChild>
@@ -44,7 +50,7 @@ export default function Header() {
             <SheetContent side="left">
               <div className="grid gap-4 p-4">
                  <Link href="#home" className="flex items-center gap-2 font-bold text-lg text-primary mb-4" onClick={handleLinkClick}>
-                    <Mountain className="h-6 w-6" />
+                    <Image src="/logo.png" alt="Bimbel Arka Logo" width={40} height={40} />
                     <span className="font-headline">Arka EduConnect</span>
                 </Link>
                 {navLinks.map((link) => (
@@ -61,11 +67,6 @@ export default function Header() {
             </SheetContent>
           </Sheet>
         </div>
-
-        <Link href="#home" className="flex items-center gap-2 font-bold text-lg text-primary">
-          <Mountain className="h-6 w-6" />
-          <span className="font-headline hidden sm:inline">Arka EduConnect</span>
-        </Link>
       </div>
     </header>
   );

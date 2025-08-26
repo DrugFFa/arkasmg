@@ -125,10 +125,10 @@ export default function Home() {
           <div className="absolute inset-0 bg-black/50 -z-10" />
           <div className="container mx-auto max-w-4xl space-y-6">
             <h1 className="text-4xl md:text-6xl font-extrabold tracking-tight font-headline drop-shadow-lg">
-              SASUKA !! Salam Sukses ARKA
+             Wujudkan Karier Abdi Negara Impianmu!
             </h1>
             <p className="text-lg md:text-xl text-white/90 drop-shadow-md">
-              Bimbingan Belajar Psikologi, Akademik, dan Jasmani untuk TNI, Polri, dan Kedinasan
+              SASUKA: Salam Sukses Arka! Bersama Kami, Raih Masa Depan Gemilang di TNI, Polri & Sekolah Kedinasan.
             </p>
             <Button size="lg" asChild className="bg-primary hover:bg-primary/90 text-primary-foreground">
               <Link href={WHATSAPP_LINK} target="_blank" rel="noopener noreferrer">
@@ -264,10 +264,6 @@ export default function Home() {
         </section>
       </main>
       <Footer />
-      <Link href={WHATSAPP_LINK} target="_blank" rel="noopener noreferrer" className="fixed bottom-24 right-4 z-40 bg-green-500 text-white p-4 rounded-full shadow-lg flex items-center gap-2 hover:bg-green-600 transition-colors">
-        <MessageCircle className="h-6 w-6" />
-        <span className="hidden md:inline text-sm font-medium">Daftar via WA</span>
-      </Link>
       <Chatbot />
     </div>
   );
