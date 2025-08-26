@@ -68,3 +68,11 @@
     scroll-behavior: smooth;
   }
 }
+
+@layer components {
+    .bg-secondary {
+        background-color: hsl(var(--secondary));
+    }
+}
+
+    

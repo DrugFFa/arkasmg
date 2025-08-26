@@ -15,6 +15,11 @@ import {
   GraduationCap,
   Star,
   MessageCircle,
+  ShieldCheck,
+  ShieldAlert,
+  UserCheck,
+  UserPlus,
+  Briefcase,
 } from "lucide-react";
 import Header from "@/components/header";
 import Footer from "@/components/footer";
@@ -37,6 +42,39 @@ const programData = [
     title: "Jasmani",
     description: "Latihan fisik terstruktur dan terukur untuk memenuhi syarat kesamaptaan jasmani.",
   },
+];
+
+const bimbinganData = [
+    {
+        icon: <ShieldCheck className="h-10 w-10 text-primary" />,
+        title: "AKPOL",
+        description: "Bimbingan intensif untuk seleksi Akademi Kepolisian.",
+    },
+    {
+        icon: <UserCheck className="h-10 w-10 text-primary" />,
+        title: "Bintara & Tamtama",
+        description: "Persiapan lengkap untuk jenjang Bintara dan Tamtama Polri.",
+    },
+    {
+        icon: <Briefcase className="h-10 w-10 text-primary" />,
+        title: "SIPSS & SESPIM",
+        description: "Program khusus untuk Sekolah Inspektur dan Pimpinan.",
+    },
+    {
+        icon: <ShieldAlert className="h-10 w-10 text-primary" />,
+        title: "TNI AD/AL/AU",
+        description: "Materi dan latihan fisik sesuai standar seleksi TNI.",
+    },
+    {
+        icon: <Building className="h-10 w-10 text-primary" />,
+        title: "Sekolah Kedinasan",
+        description: "Panduan sukses menembus sekolah kedinasan impian.",
+    },
+    {
+        icon: <GraduationCap className="h-10 w-10 text-primary" />,
+        title: "Program Lainnya",
+        description: "Kami juga menyediakan program lain sesuai kebutuhan Anda.",
+    },
 ];
 
 const benefitsData = [
@@ -165,8 +203,44 @@ export default function Home() {
           </div>
         </section>
 
+        {/* Bimbingan Section */}
+        <section id="bimbingan" className="py-16 md:py-24 bg-secondary">
+            <div className="container mx-auto px-4 md:px-6">
+                <div className="text-center max-w-2xl mx-auto mb-12">
+                    <h2 className="text-3xl md:text-4xl font-bold font-headline">Fokus Bimbingan Belajar</h2>
+                    <p className="mt-4 text-muted-foreground">
+                        Kami menyediakan bimbingan komprehensif untuk berbagai jalur seleksi abdi negara.
+                    </p>
+                </div>
+                <Carousel
+                    opts={{ align: "start", loop: false }}
+                    className="w-full max-w-6xl mx-auto"
+                >
+                    <CarouselContent>
+                        {bimbinganData.map((item, index) => (
+                            <CarouselItem key={index} className="sm:basis-1/2 md:basis-1/3 lg:basis-1/4">
+                                <div className="p-1">
+                                    <Card className="h-full text-center shadow-lg hover:shadow-xl transition-shadow duration-300">
+                                        <CardHeader className="items-center">
+                                            {item.icon}
+                                            <CardTitle className="mt-4 font-headline text-xl">{item.title}</CardTitle>
+                                        </CardHeader>
+                                        <CardContent>
+                                            <p className="text-muted-foreground text-sm">{item.description}</p>
+                                        </CardContent>
+                                    </Card>
+                                </div>
+                            </CarouselItem>
+                        ))}
+                    </CarouselContent>
+                    <CarouselPrevious className="hidden md:flex" />
+                    <CarouselNext className="hidden md:flex" />
+                </Carousel>
+            </div>
+        </section>
+
         {/* Benefits Section */}
-        <section id="keunggulan" className="py-16 md:py-24 bg-secondary">
+        <section id="keunggulan" className="py-16 md:py-24 bg-background">
           <div className="container mx-auto px-4 md:px-6">
             <div className="grid md:grid-cols-2 gap-12 items-center">
               <div className="space-y-6">
@@ -194,7 +268,7 @@ export default function Home() {
         </section>
 
         {/* Testimonials & Gallery Section */}
-        <section id="testimoni" className="py-16 md:py-24 bg-background">
+        <section id="testimoni" className="py-16 md:py-24 bg-secondary">
           <div className="container mx-auto px-4 md:px-6">
             <div className="text-center max-w-2xl mx-auto mb-12">
               <h2 className="text-3xl md:text-4xl font-bold font-headline">Kisah Sukses Alumni</h2>
@@ -270,3 +344,5 @@ export default function Home() {
     </div>
   );
 }
+
+    

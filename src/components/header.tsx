@@ -13,6 +13,7 @@ export default function Header() {
   const navLinks = [
     { href: "#home", label: "Home" },
     { href: "#program", label: "Program" },
+    { href: "#bimbingan", label: "Bimbingan" },
     { href: "#testimoni", label: "Testimoni" },
     { href: "#kontak", label: "Kontak" },
   ];
@@ -69,3 +70,5 @@ export default function Header() {
     </header>
   );
 }
+
+    
