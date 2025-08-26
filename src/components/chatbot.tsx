@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useState, useRef, useEffect, type FormEvent } from "react";
@@ -100,7 +101,7 @@ export default function Chatbot() {
                             <AvatarFallback className="bg-muted"><Bot size={20} /></AvatarFallback>
                         </Avatar>
                         <div className="bg-muted rounded-lg p-3 max-w-[80%]">
-                            <p className="text-sm">Halo! Ada yang bisa saya bantu seputar Bimbel Arka?</p>
+                            <p className="text-sm">Selamat datang di layanan informasi Bimbel Arka. Saya adalah asisten virtual (bot) yang dapat menjawab pertanyaan umum (FAQ). Untuk informasi lebih lanjut dan proses pendaftaran, silakan hubungi admin kami di nomor 0812-3423-4674. Ada yang bisa saya bantu?</p>
                         </div>
                     </div>
                     {messages.map((message) => (
