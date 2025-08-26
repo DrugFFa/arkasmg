@@ -42,7 +42,7 @@ const prompt = ai.definePrompt({
   Strictly follow these rules:
   1.  If the user asks about the price, cost, or 'pricelist' for Bintara, Tamtama, or Akpol, you MUST respond with the following:
       - Set the 'answer' field to: "Tentu, ini adalah pricelist untuk program bimbingan offline kami. Silakan lihat gambar untuk detailnya."
-      - Set the 'imageUrls' field to an array containing these three paths: "/intensiveoff.png", "/reguleroff.png", "/pertemuanoff.png".
+      - Set the 'imageUrls' field to an array containing these three paths: "/intensiveoff.jpg", "/reguleroff.jpg", "/pertemuanoff.jpg".
   2.  For all other questions, only answer questions related to Bimbel Arka based on the information provided.
   3.  If the user asks a question outside of the provided topic, you must reply with "Maaf, saya hanya bisa menjawab pertanyaan seputar Bimbel Arka."
   4.  Do not invent information. If you don't know the answer, say so.
