@@ -105,7 +105,7 @@ const galleryImages = [
   { src: "https://picsum.photos/600/400?random=18", alt: "Pengajar memberikan materi", dataAiHint: "teacher presentation" },
 ];
 
-const WHATSAPP_LINK = "https://wa.me/6281234567890?text=Halo%2C%20saya%20tertarik%20untuk%20mendaftar%20di%20Bimbel%20Arka.%20Mohon%20info%20lebih%20lanjut.";
+const WHATSAPP_LINK = "https://wa.me/6281234234674?text=Halo%2C%20saya%20tertarik%20untuk%20mendaftar%20di%20Bimbel%20Arka.%20Mohon%20info%20lebih%20lanjut.";
 
 export default function Home() {
   return (
@@ -125,7 +125,7 @@ export default function Home() {
           <div className="absolute inset-0 bg-black/50 -z-10" />
           <div className="container mx-auto max-w-4xl space-y-6">
             <h1 className="text-4xl md:text-6xl font-extrabold tracking-tight font-headline drop-shadow-lg">
-              Gerbang Menuju Puncak Karier Abdi Negara
+              Wujudkan Karier Impianmu sebagai Abdi Negara
             </h1>
             <p className="text-lg md:text-xl text-white/90 drop-shadow-md">
               SASUKA: Salam Sukses Arka!
