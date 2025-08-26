@@ -26,7 +26,7 @@ export default function Header() {
     <header className="fixed top-0 left-0 right-0 z-50 bg-background/80 backdrop-blur-sm shadow-sm">
       <div className="container mx-auto flex h-20 items-center justify-between px-4 md:px-6">
         <Link href="#home" className="flex items-center gap-2 font-bold text-lg text-primary">
-          <Image src="/logo.png" alt="Bimbel Arka Logo" width={180} height={45} className="h-auto" />
+          <Image src="/logo.png" alt="Bimbel Arka Logo" width={180} height={45} className="h-auto" priority />
         </Link>
         
         {/* Desktop Nav */}
@@ -70,5 +70,3 @@ export default function Header() {
     </header>
   );
 }
-
-    
