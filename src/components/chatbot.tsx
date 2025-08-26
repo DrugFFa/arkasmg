@@ -14,6 +14,7 @@ interface Message {
   role: "user" | "assistant";
   content: string;
   imageUrls?: string[];
+  id: string;
 }
 
 export default function Chatbot() {
@@ -36,24 +37,42 @@ export default function Chatbot() {
     e.preventDefault();
     if (!input.trim() || isLoading) return;
 
-    const userMessage: Message = { role: "user", content: input };
+    const userMessage: Message = { role: "user", content: input, id: crypto.randomUUID() };
     setMessages((prev) => [...prev, userMessage]);
     const currentInput = input;
     setInput("");
     setIsLoading(true);
 
     try {
-      const { answer, imageUrls } = await chatbotFAQ({ query: currentInput });
-      const assistantMessage: Message = { role: "assistant", content: answer, imageUrls };
-      setMessages((prev) => [...prev, assistantMessage]);
+      const { responses } = await chatbotFAQ({ query: currentInput });
+      const assistantMessages: Message[] = responses.map(response => ({
+        role: "assistant",
+        content: response.text ?? "",
+        imageUrls: response.imageUrls,
+        id: crypto.randomUUID(),
+      }));
+
+      // To make it feel more like a conversation, we can add a small delay between each message.
+      for (let i = 0; i < assistantMessages.length; i++) {
+        setTimeout(() => {
+            setMessages((prev) => [...prev, assistantMessages[i]]);
+            if (i === assistantMessages.length - 1) {
+              setIsLoading(false);
+            }
+        }, i * 500);
+      }
+      if (assistantMessages.length === 0) {
+        setIsLoading(false);
+      }
+
     } catch (error) {
       const errorMessage: Message = {
         role: "assistant",
         content: "Maaf, terjadi kesalahan. Silakan coba lagi.",
+        id: crypto.randomUUID(),
       };
       setMessages((prev) => [...prev, errorMessage]);
       console.error("Chatbot error:", error);
-    } finally {
       setIsLoading(false);
     }
   };
@@ -84,9 +103,9 @@ export default function Chatbot() {
                             <p className="text-sm">Halo! Ada yang bisa saya bantu seputar Bimbel Arka?</p>
                         </div>
                     </div>
-                    {messages.map((message, index) => (
+                    {messages.map((message) => (
                     <div
-                        key={index}
+                        key={message.id}
                         className={cn(
                         "flex items-start gap-3",
                         message.role === "user" && "justify-end"
@@ -105,7 +124,7 @@ export default function Chatbot() {
                             : "bg-muted"
                         )}
                         >
-                          <p dangerouslySetInnerHTML={{ __html: message.content.replace(/\n/g, '<br />') }} />
+                          {message.content && <p dangerouslySetInnerHTML={{ __html: message.content.replace(/\n/g, '<br />') }} />}
                           {message.imageUrls && message.imageUrls.length > 0 && (
                             <div className="mt-2 space-y-2">
                               {message.imageUrls.map((url, i) => (
