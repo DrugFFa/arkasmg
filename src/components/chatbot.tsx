@@ -9,10 +9,12 @@ import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "@/co
 import { Bot, Loader2, MessageSquare, Send, User } from "lucide-react";
 import { Avatar, AvatarFallback } from "./ui/avatar";
 import { cn } from "@/lib/utils";
+import Image from "next/image";
 
 interface Message {
   role: "user" | "assistant";
   content: string;
+  imageUrl?: string;
 }
 
 export default function Chatbot() {
@@ -42,8 +44,8 @@ export default function Chatbot() {
     setIsLoading(true);
 
     try {
-      const { answer } = await chatbotFAQ({ query: currentInput });
-      const assistantMessage: Message = { role: "assistant", content: answer };
+      const { answer, imageUrl } = await chatbotFAQ({ query: currentInput });
+      const assistantMessage: Message = { role: "assistant", content: answer, imageUrl };
       setMessages((prev) => [...prev, assistantMessage]);
     } catch (error) {
       const errorMessage: Message = {
@@ -104,7 +106,19 @@ export default function Chatbot() {
                             : "bg-muted"
                         )}
                         >
-                        <p>{message.content}</p>
+                          <p>{message.content}</p>
+                          {message.imageUrl && (
+                            <div className="mt-2">
+                              <Image 
+                                src={message.imageUrl} 
+                                alt="Pricelist Bimbel Arka" 
+                                width={400} 
+                                height={600} 
+                                className="rounded-md"
+                                data-ai-hint="price list"
+                              />
+                            </div>
+                          )}
                         </div>
                         {message.role === "user" && (
                         <Avatar className="w-8 h-8 border">
