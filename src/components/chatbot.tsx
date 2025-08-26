@@ -9,7 +9,6 @@ import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "@/co
 import { Bot, Loader2, MessageSquare, Send, User } from "lucide-react";
 import { Avatar, AvatarFallback } from "./ui/avatar";
 import { cn } from "@/lib/utils";
-import Image from "next/image";
 
 interface Message {
   role: "user" | "assistant";
@@ -109,13 +108,11 @@ export default function Chatbot() {
                           <p>{message.content}</p>
                           {message.imageUrl && (
                             <div className="mt-2">
-                              <Image 
+                              {/* eslint-disable-next-line @next/next/no-img-element */}
+                              <img 
                                 src={message.imageUrl} 
-                                alt="Pricelist Bimbel Arka" 
-                                width={400} 
-                                height={600} 
-                                className="rounded-md"
-                                data-ai-hint="price list"
+                                alt="Pricelist Bimbel Arka"
+                                className="rounded-md w-full h-auto"
                               />
                             </div>
                           )}
