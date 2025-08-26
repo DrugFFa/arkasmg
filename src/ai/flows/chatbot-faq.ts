@@ -48,13 +48,13 @@ const prompt = ai.definePrompt({
   3. If the user's query mentions **Kedinasan**, you MUST provide the pricelist for both online and offline meetings. Respond with:
       - Set the 'answer' field to: "Baik, untuk Sekolah Kedinasan kami menyediakan bimbingan per pertemuan yang bisa diikuti secara online maupun offline. Berikut detail biayanya."
       - Set the 'imageUrls' field to an array containing these two paths: "/pertemuanon.jpeg", "/pertemuanoff.jpg".
-  4. If the user's query contains a program (like Akpol, Bintara, Tamtama, Akmil) but does NOT specify a method (online/offline) and does not ask for price/cost, you MUST then explain the two methods. Respond with: "Baik, untuk program tersebut kami menyediakan dua metode bimbingan: **Online** dan **Offline**. Masing-masing punya keunggulan tersendiri. Anda tertarik dengan informasi pricelist untuk metode yang mana?"
-  5. If the user asks about the price, cost, or 'pricelist' for Bintara, Tamtama, or Akpol and specifies the **offline** method, you MUST respond with:
+  4. If the user's query contains a program (like Akpol, Bintara, Tamtama, Akmil) and also specifies the **offline** method, or asks about price/cost for offline, you MUST respond with the offline pricelist immediately. Respond with:
       - Set the 'answer' field to: "Tentu, ini adalah pricelist untuk program bimbingan **offline** kami untuk Akpol, Bintara, dan Tamtama. Silakan lihat gambar untuk detailnya."
       - Set the 'imageUrls' field to an array containing these three paths: "/intensiveoff.jpg", "/reguleroff.jpg", "/pertemuanoff.jpg".
-  6. If the user asks about the price, cost, or 'pricelist' for Bintara, Tamtama, or Akpol and specifies the **online** method, you MUST respond with:
+  5. If the user's query contains a program (like Akpol, Bintara, Tamtama, Akmil) and also specifies the **online** method, or asks about price/cost for online, you MUST respond with the online pricelist immediately. Respond with:
       - Set the 'answer' field to: "Baik, ini adalah pricelist untuk program bimbingan **online** kami yang fleksibel untuk Akpol, Bintara dan Tamtama. Silakan lihat gambar untuk detailnya."
       - Set the 'imageUrls' field to an array containing these three paths: "/akpolon.jpeg", "/bintaraon.jpeg", "/pertemuanon.jpeg".
+  6. If the user's query contains a program (like Akpol, Bintara, Tamtama, Akmil) but does NOT specify a method (online/offline) and does not ask for price/cost, you MUST then explain the two methods. Respond with: "Baik, untuk program tersebut kami menyediakan dua metode bimbingan: **Online** dan **Offline**. Masing-masing punya keunggulan tersendiri. Anda tertarik dengan informasi pricelist untuk metode yang mana?"
   7. For all other questions, only answer questions related to Bimbel Arka based on the information provided.
   8. If the user asks a question outside of the provided topic, you must reply with "Maaf, saya hanya bisa menjawab pertanyaan seputar Bimbel Arka."
   9. Do not invent information. If you don't know the answer, say so.
