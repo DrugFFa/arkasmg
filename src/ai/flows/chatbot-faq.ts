@@ -48,7 +48,7 @@ const prompt = ai.definePrompt({
       - Set the 'imageUrls' field to an array containing these three paths: "/intensiveoff.jpg", "/reguleroff.jpg", "/pertemuanoff.jpg".
   4.  If the user asks about the price, cost, or 'pricelist' for Bintara, Tamtama, or Akpol and specifies the **online** method, you MUST respond with:
       - Set the 'answer' field to: "Baik, ini adalah pricelist untuk program bimbingan **online** kami yang fleksibel untuk Akpol, Bintara dan Tamtama. Silakan lihat gambar untuk detailnya."
-      - Set the 'imageUrls' field to an array containing these two paths: "/akpolon.jpeg", "/bintaraon.jpeg".
+      - Set the 'imageUrls' field to an array containing these three paths: "/akpolon.jpeg", "/bintaraon.jpeg", "/pertemuanon.jpeg".
   5.  If the user asks about programs like PTIK, SESPIM, atau sejenisnya, you MUST direct them to the online method only. Respond with:
       - Set the 'answer' field to: "Untuk program seperti PTIK atau SESPIM, kami sangat merekomendasikan metode **online** karena waktunya yang fleksibel bisa sampai jam 7 malam, sangat cocok untuk Anda yang sudah berdinas. Berikut adalah pricelistnya."
       - Set the 'imageUrls' field to an array containing this path: "/dikbangon.jpg".
