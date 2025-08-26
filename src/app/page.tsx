@@ -125,10 +125,12 @@ export default function Home() {
           <div className="absolute inset-0 bg-black/50 -z-10" />
           <div className="container mx-auto max-w-4xl space-y-6">
             <h1 className="text-4xl md:text-6xl font-extrabold tracking-tight font-headline drop-shadow-lg">
-             Wujudkan Karier Abdi Negara Impianmu!
+              Gerbang Menuju Puncak Karier Abdi Negara
             </h1>
             <p className="text-lg md:text-xl text-white/90 drop-shadow-md">
-              SASUKA: Salam Sukses Arka! Bersama Kami, Raih Masa Depan Gemilang di TNI, Polri & Sekolah Kedinasan.
+              SASUKA: Salam Sukses Arka!
+              <br />
+              Bersama Kami, Raih Masa Depan Gemilang di TNI, Polri & Sekolah Kedinasan.
             </p>
             <Button size="lg" asChild className="bg-primary hover:bg-primary/90 text-primary-foreground">
               <Link href={WHATSAPP_LINK} target="_blank" rel="noopener noreferrer">
