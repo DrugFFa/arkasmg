@@ -67,11 +67,11 @@ const prompt = ai.definePrompt({
 
   6.  **RULE 6: Program Akpol / Bintara / Tamtama / Akmil without method**: If the user only mentions one of these programs without specifying a method (online/offline), you MUST ask for the method.
       - Respond with:
-        - answer: "Baik, untuk program tersebut kami menyediakan dua metode bimbingan: Online dan Offline. Masing-masing punya keunggulan tersendiri. Anda tertarik dengan informasi pricelist untuk metode yang mana?"
+        - answer: "Baik, untuk program tersebut kami menyediakan dua metode bimbingan: Online dan Offline. Untuk info pricelist yang lebih cepat, Anda bisa langsung ketik program dan metode yang diminati (contoh: 'Bintara Online' atau 'Akpol Offline'). Anda tertarik dengan informasi pricelist untuk metode yang mana?"
 
   7.  **RULE 7: General Query**: ONLY if NONE of the rules above (1-6) match, and the user's query is general (e.g., "mau les", "info bimbel", "cara daftar", "tes"), you MUST first ask which program they are interested in.
       - Respond with:
-        - answer: "Tentu! Kami di Bimbel Arka menyediakan bimbingan untuk berbagai program. Untuk info pricelist yang lebih cepat, Anda bisa langsung ketik program dan metode yang diminati (contoh: 'Bintara Online' atau 'Akpol Offline'). Anda tertarik dengan program yang mana?"
+        - answer: "Tentu! Kami di Bimbel Arka menyediakan bimbingan untuk berbagai program. Boleh diinformasikan, Anda tertarik untuk program yang mana? (Contoh: Akpol, Bintara, Akmil, Kedinasan)"
 
   8.  **RULE 8: Out of Topic**: For all other questions, if the user asks a question outside of the provided topic, you MUST reply with "Maaf, saya hanya bisa menjawab pertanyaan seputar Bimbel Arka."
 
