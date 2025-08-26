@@ -13,7 +13,7 @@ import { cn } from "@/lib/utils";
 interface Message {
   role: "user" | "assistant";
   content: string;
-  imageUrl?: string;
+  imageUrls?: string[];
 }
 
 export default function Chatbot() {
@@ -43,8 +43,8 @@ export default function Chatbot() {
     setIsLoading(true);
 
     try {
-      const { answer, imageUrl } = await chatbotFAQ({ query: currentInput });
-      const assistantMessage: Message = { role: "assistant", content: answer, imageUrl };
+      const { answer, imageUrls } = await chatbotFAQ({ query: currentInput });
+      const assistantMessage: Message = { role: "assistant", content: answer, imageUrls };
       setMessages((prev) => [...prev, assistantMessage]);
     } catch (error) {
       const errorMessage: Message = {
@@ -106,14 +106,17 @@ export default function Chatbot() {
                         )}
                         >
                           <p>{message.content}</p>
-                          {message.imageUrl && (
-                            <div className="mt-2">
-                              {/* eslint-disable-next-line @next/next/no-img-element */}
-                              <img 
-                                src={message.imageUrl} 
-                                alt="Pricelist Bimbel Arka"
-                                className="rounded-md w-full h-auto"
-                              />
+                          {message.imageUrls && message.imageUrls.length > 0 && (
+                            <div className="mt-2 space-y-2">
+                              {message.imageUrls.map((url, i) => (
+                                // eslint-disable-next-line @next/next/no-img-element
+                                <img 
+                                  key={i}
+                                  src={url} 
+                                  alt={`Pricelist Bimbel Arka ${i + 1}`}
+                                  className="rounded-md w-full h-auto"
+                                />
+                              ))}
                             </div>
                           )}
                         </div>

@@ -17,7 +17,7 @@ export type ChatbotFAQInput = z.infer<typeof ChatbotFAQInputSchema>;
 
 const ChatbotFAQOutputSchema = z.object({
   answer: z.string().describe('The answer to the user query.'),
-  imageUrl: z.string().optional().describe('An optional image URL to include in the response.'),
+  imageUrls: z.array(z.string()).optional().describe('Optional image URLs to include in the response.'),
 });
 export type ChatbotFAQOutput = z.infer<typeof ChatbotFAQOutputSchema>;
 
@@ -42,7 +42,7 @@ const prompt = ai.definePrompt({
   Strictly follow these rules:
   1.  If the user asks about the price, cost, or 'pricelist' for Bintara, Tamtama, or Akpol, you MUST respond with the following:
       - Set the 'answer' field to: "Tentu, ini adalah pricelist untuk program bimbingan offline kami. Silakan lihat gambar untuk detailnya."
-      - Set the 'imageUrl' field to: "https://i.ibb.co/k3V4k3C/Screenshot-2024-08-01-at-10-33-33.png"
+      - Set the 'imageUrls' field to an array containing these three paths: "/intensiveoff.png", "/reguleroff.png", "/pertemuanoff.png".
   2.  For all other questions, only answer questions related to Bimbel Arka based on the information provided.
   3.  If the user asks a question outside of the provided topic, you must reply with "Maaf, saya hanya bisa menjawab pertanyaan seputar Bimbel Arka."
   4.  Do not invent information. If you don't know the answer, say so.
