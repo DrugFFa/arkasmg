@@ -105,7 +105,7 @@ export default function Chatbot() {
                             : "bg-muted"
                         )}
                         >
-                          <p>{message.content}</p>
+                          <p dangerouslySetInnerHTML={{ __html: message.content.replace(/\n/g, '<br />') }} />
                           {message.imageUrls && message.imageUrls.length > 0 && (
                             <div className="mt-2 space-y-2">
                               {message.imageUrls.map((url, i) => (
